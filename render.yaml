@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: te-odoo-middleware
+    runtime: docker
+    plan: starter
+    env: docker
+    region: sa-east-1
+    repo: https://github.com/SEU_USER/tudoentregue-odoo-middleware
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: TE_API_BASE_URL
+        value: https://api.tudoentregue.com.br
+      - key: TE_APPKEY
+        sync: false
+      - key: TE_REQUESTER_KEY
+        sync: false
+      - key: ODOO_BASE_URL
+        sync: false
+      - key: ODOO_DB_NAME
+        sync: false
+      - key: ODOO_API_KEY
+        sync: false
+      - key: API_SECRET_KEY
+        generateValue: true
+      - key: REDIS_URL
+        sync: false
